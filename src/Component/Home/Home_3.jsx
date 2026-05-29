@@ -92,16 +92,7 @@ function Home_3() {
             color: "#10B981",
             link: "https://github.com/princedev467/Traveller",
             live: "https://traveller-nine-alpha.vercel.app/",
-        },
-        {
-            title: "Lexis AI",
-            tag: "AI / NLP App",
-            desc: "Legal document analyzer using LLMs to extract clauses, flag risks, and summarize contracts. Reduces review time by 70% for law firms.",
-            tech: ["Python", "OpenAI", "LangChain", "FastAPI", "Next.js"],
-            color: "#F59E0B",
-            link: "#",
-            live: "#",
-        },
+        }
     ];
 
     const stats = [
