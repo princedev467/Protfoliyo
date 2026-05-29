@@ -47,7 +47,7 @@ const socialLinks = [
         icon: <IoLogoGithub className="text-xl" />,
         label: 'GitHub',
         href: 'https://github.com/princedev467',
-        color: 'hover:border-gray-400 hover:text-gray-200',
+        color: 'hover:border-black hover:text-black',
     },
     {
         icon: <FaLinkedin className="text-xl text-blue-500" />,
