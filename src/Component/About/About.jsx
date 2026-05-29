@@ -66,7 +66,7 @@ function About() {
             <section className="relative py-20 px-4 text-center overflow-hidden">
                 {/* background glow blobs */}
                 <div className="absolute top-10 left-1/4 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute bottom-0 right-1/4 w-56 h-56 bg-teal-400/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute bottom-0 right-1/4 w-56 h-56 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
 
                 <div ref={topRef} className="scroll-hidden relative max-w-2xl mx-auto">
                     <span className="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1.5 rounded-full tracking-widest uppercase mb-4">
@@ -143,7 +143,7 @@ function About() {
 
                         <a href={cv} download
                            className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 bg-primary text-white font-semibold rounded-full text-sm
-                                      hover:bg-teal-600 hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5">
+                                      hover:bg-blue-600 hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5">
                             <HiDownload className="text-lg" /> Download CV
                         </a>
                     </div>

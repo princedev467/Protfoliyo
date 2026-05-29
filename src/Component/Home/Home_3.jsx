@@ -161,7 +161,7 @@ function Home_3() {
                             <a
                                 href="#contact"
                                 className="px-6 py-2.5 bg-primary text-white font-semibold rounded-full text-sm
-                                           hover:bg-teal-600 hover:shadow-lg hover:shadow-primary/25
+                                           hover:bg-blue-600 hover:shadow-lg hover:shadow-primary/25
                                            transition-all duration-300 hover:-translate-y-0.5"
                             >
                                 Contact Me
@@ -358,14 +358,14 @@ function ProjectCard({ project: p, delay }) {
                     <div className="text-xs tracking-wider mb-1 font-semibold" style={{ color: p.color }}>
                         {p.tag}
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold tracking-tight">{p.title}</h3>
+                    <h3 className="text-lg sm:text-xl font-bold tracking-tight text-primary">{p.title}</h3>
                 </div>
                 <div className="flex gap-2 shrink-0">
                     <a
                         href={p.link}
                         aria-label="GitHub"
                         className="w-8 h-8 rounded-full tag-pill flex items-center justify-center text-xs
-                                   text-teal-500 hover:text-white hover:bg-teal-500 transition-all duration-200"
+                                  hover:text-blue-500   text-blue-300 transition-all duration-200"
                     >
                         GH
                     </a>
@@ -373,7 +373,7 @@ function ProjectCard({ project: p, delay }) {
                         href={p.live}
                         aria-label="Live demo"
                         className="w-8 h-8 rounded-full tag-pill flex items-center justify-center text-xs
-                                   text-teal-500 hover:text-white hover:bg-teal-500 transition-all duration-200"
+                                   hover:text-blue-500  text-blue-300 transition-all duration-200"
                     >
                         ↗
                     </a>

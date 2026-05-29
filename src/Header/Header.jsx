@@ -6,7 +6,7 @@ import { ThemeContext } from '../context/theme.context';
 import { LuSun } from "react-icons/lu";
 import logo_white from '../assets/images/darkModeLogo.png';
 import logo_black from '../assets/images/lightModeLogo.png';
-import logo from '../assets/images/cover.png';
+import logo from '../assets/images/prince_logo.svg';
 import blackLogo from '../assets/images/default-monochrome-black.svg';
 import { NavLink } from 'react-router-dom';
 
@@ -86,7 +86,7 @@ function Header() {
 
                     <a
                         href="#contact"
-                        className="hidden lg:inline-block px-5 py-2 bg-primary text-white font-semibold rounded-full text-sm hover:bg-teal-600 transition-colors duration-200"
+                        className="hidden lg:inline-block px-5 py-2 bg-primary text-white font-semibold rounded-full text-sm hover:bg-blue-600 transition-colors duration-200"
                     >
                         Let's Talk
                     </a>
@@ -171,7 +171,7 @@ function Header() {
                 <a
                     href="#contact"
                     onClick={() => setMenu(false)}
-                    className="mt-6 block text-center px-6 py-3 bg-primary text-white font-bold rounded-full text-sm hover:bg-teal-600 transition-colors duration-200"
+                    className="mt-6 block text-center px-6 py-3 bg-primary text-white font-bold rounded-full text-sm hover:bg-blue-600 transition-colors duration-200"
                 >
                     Let's Talk
                 </a>
