@@ -52,29 +52,21 @@ function AnimatedBar({ level, color }) {
 
 function Home_3() {
     const skills = [
-        { name: "React JS",      icon: <FaReact       className="text-cyan-400  size-10 sm:size-12" /> },
-        { name: "Node JS",       icon: <FaNodeJs      className="text-green-500 size-10 sm:size-12" /> },
-        { name: "MongoDB",       icon: <SiMongodb     className="text-green-600 size-10 sm:size-12" /> },
-        { name: "Tailwind CSS",  icon: <SiTailwindcss className="text-sky-400   size-10 sm:size-12" /> },
-        { name: "JavaScript",   icon: <SiJavascript  className="text-yellow-400 size-10 sm:size-12 bg-black" /> },
-        { name: "Git & GitHub", icon: <FaGitAlt      className="text-orange-500 size-10 sm:size-12" /> },
-        { name: "REST API",      icon: <TbApi         className="text-purple-400 size-10 sm:size-12" /> },
-        { name: "Express JS",    icon: <SiExpress     className="text-gray-400  size-10 sm:size-12" /> },
-        { name: "HTML",          icon: <TiHtml5       className="text-orange-600 size-10 sm:size-12" /> },
-        { name: "CSS",           icon: <FaCss3Alt     className="text-blue-500  size-10 sm:size-12" /> },
-        { name: "C",             icon: <SiC           className="text-blue-600  size-10 sm:size-12" /> },
+        { name: "React JS", icon: <FaReact className="text-cyan-400  size-10 sm:size-12" /> },
+        { name: "Node JS", icon: <FaNodeJs className="text-green-500 size-10 sm:size-12" /> },
+        { name: "MongoDB", icon: <SiMongodb className="text-green-600 size-10 sm:size-12" /> },
+        { name: "Tailwind CSS", icon: <SiTailwindcss className="text-sky-400   size-10 sm:size-12" /> },
+        { name: "JavaScript", icon: <SiJavascript className="text-yellow-400 size-10 sm:size-12 bg-black" /> },
+        { name: "Git & GitHub", icon: <FaGitAlt className="text-orange-500 size-10 sm:size-12" /> },
+        { name: "REST API", icon: <TbApi className="text-purple-400 size-10 sm:size-12" /> },
+        { name: "Express JS", icon: <SiExpress className="text-gray-400  size-10 sm:size-12" /> },
+        { name: "HTML", icon: <TiHtml5 className="text-orange-600 size-10 sm:size-12" /> },
+        { name: "CSS", icon: <FaCss3Alt className="text-blue-500  size-10 sm:size-12" /> },
+        { name: "C", icon: <SiC className="text-blue-600  size-10 sm:size-12" /> },
     ];
 
     const PROJECTS = [
-        {
-            title: "Budget-App",
-            tag: "Expense Tracker",
-            desc: "A Budget App designed to help users manage their finances effectively by tracking income, expenses, and savings in an organized way.",
-            tech: ["HTML", "CSS", "Javascript"],
-            color: "#0EA5E9",
-            link: "https://github.com/princedev467/Budget-App",
-            live: " https://princedev467.github.io/Budget-App/",
-        },
+
         {
             title: "ELEVELT KNOWLEDGE",
             tag: "Learning Management System",
@@ -85,26 +77,44 @@ function Home_3() {
             live: "https://elevelt-knowlwdge-frontend.vercel.app/",
         },
         {
+            title: "Task Flow",
+            tag: "Task Manager Website",
+            desc: "A modern MERN stack task management application that enables users to create, organize, prioritize, and track tasks efficiently with authentication, filtering, and responsive design.",
+            tech: ["React", "Node.js", "MongoDB", "Express.js"],
+            color: "#F59E0B", 
+            link: "https://github.com/princedev467/Task-Manager",
+            live: "https://task-manager-black-omega.vercel.app/",
+        },
+        {
+            title: "Budget-App",
+            tag: "Expense Tracker",
+            desc: "A Budget App designed to help users manage their finances effectively by tracking income, expenses, and savings in an organized way.",
+            tech: ["HTML", "CSS", "Javascript"],
+            color: "#0EA5E9", 
+            link: "https://github.com/princedev467/Budget-App",
+            live: "https://princedev467.github.io/Budget-App/",
+        },
+        {
             title: "Traveller",
             tag: "Travel Website",
-            desc: "A responsive travel website built using HTML and CSS, showcasing destinations, travel planning features, and a clean user interface",
-            tech: ["HTML", "CSS", "Javascript","Swiper.js"],
-            color: "#10B981",
+            desc: "A responsive travel website built using HTML and CSS, showcasing destinations, travel planning features, and a clean user interface.",
+            tech: ["HTML", "CSS", "Javascript", "Swiper.js"],
+            color: "#22C55E", 
             link: "https://github.com/princedev467/Traveller",
             live: "https://traveller-nine-alpha.vercel.app/",
         }
     ];
 
     const stats = [
-        { value: "04+",     label: "Projects" },
+        { value: "04+", label: "Projects" },
         { value: "Fresher", label: "Experience" },
-        { value: "10+",     label: "Skills" },
+        { value: "10+", label: "Skills" },
     ];
 
     const techStack = ["MongoDB", "Express", "React", "Node"];
 
     // scroll-reveal refs
-    const heroLeftRef  = useScrollReveal('animate-slideInLeft');
+    const heroLeftRef = useScrollReveal('animate-slideInLeft');
     const heroRightRef = useScrollReveal('animate-slideInRight');
     const skillsTitleRef = useScrollReveal('animate-fadeInUp');
 
@@ -206,10 +216,10 @@ function Home_3() {
 
                             {/* Floating tech badges */}
                             {[
-                                { label: "Express.js", style: { bottom: "6px",  right: "-40px" }, color: "#0075C9" },
-                                { label: "React",      style: { top:   "10px",  right: "-20px" }, color: "#38BDF8" },
-                                { label: "Node.js",    style: { bottom: "20px", left:  "-32px" }, color: "#4ADE80" },
-                                { label: "MongoDB",    style: { top:   "40px",  left:  "-40px" }, color: "#00A63E" },
+                                { label: "Express.js", style: { bottom: "6px", right: "-40px" }, color: "#0075C9" },
+                                { label: "React", style: { top: "10px", right: "-20px" }, color: "#38BDF8" },
+                                { label: "Node.js", style: { bottom: "20px", left: "-32px" }, color: "#4ADE80" },
+                                { label: "MongoDB", style: { top: "40px", left: "-40px" }, color: "#00A63E" },
                             ].map(({ label, color, style }) => (
                                 <div
                                     key={label}
