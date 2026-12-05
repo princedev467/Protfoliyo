@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Profile from '../../assets/images/profile/personalPhoto.png';
+const Profile = "https://avatars.githubusercontent.com/u/232022565?s=800&v=4"; // GitHub profile photo
 import { FaReact, FaNodeJs, FaGitAlt } from "react-icons/fa";
 import { SiMongodb, SiTailwindcss, SiJavascript, SiExpress, SiC } from "react-icons/si";
 import { TbApi } from "react-icons/tb";
@@ -202,7 +202,7 @@ function Home_3() {
                     <div ref={heroRightRef} className="scroll-hidden flex justify-center sm:justify-end">
                         <div className="relative float">
                             {/* Image card */}
-                            <div className="w-64 h-80 sm:w-72 sm:h-96 md:w-80 md:h-[26rem]
+                            <div className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80
                                             rounded-3xl overflow-hidden
                                             dark:bg-[#111827] bg-gray-100
                                             border-2 border-primary
