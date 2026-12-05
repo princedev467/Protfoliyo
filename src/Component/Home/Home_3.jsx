@@ -68,7 +68,7 @@ function Home_3() {
     const PROJECTS = [
 
         {
-            title: "ELEVELT KNOWLEDGE",
+            title: "ELEVATE KNOWLEDGE",
             tag: "Learning Management System",
             desc: "A Learning Management System (LMS) to create, manage, deliver, and track educational content and training programs in a digital environment.",
             tech: ["React", "Node.js", "MongoDB", "Express.js"],
@@ -107,7 +107,7 @@ function Home_3() {
 
     const stats = [
         { value: "04+", label: "Projects" },
-        { value: "Fresher", label: "Experience" },
+        { value: "Full Stack", label: "Developer @ Axoryte Infosoft" },
         { value: "10+", label: "Skills" },
     ];
 
@@ -202,7 +202,7 @@ function Home_3() {
                     <div ref={heroRightRef} className="scroll-hidden flex justify-center sm:justify-end">
                         <div className="relative float">
                             {/* Image card */}
-                            <div className="w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80
+                            <div className="w-64 h-80 sm:w-72 sm:h-96 md:w-80 md:h-[26rem]
                                             rounded-3xl overflow-hidden
                                             dark:bg-[#111827] bg-gray-100
                                             border-2 border-primary
