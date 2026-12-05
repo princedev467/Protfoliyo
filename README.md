@@ -70,7 +70,7 @@ Protfoliyo/
 │   └── main.jsx
 │
 ├── package.json
-├── tailwind.config.js
+├── LICENSE
 └── README.md
 ```
 
