@@ -25,8 +25,8 @@ const contactInfo = [
     {
         icon: <CgMail className="text-2xl text-primary" />,
         label: 'Email',
-        value: 'princedev467@gmail.com',
-        href: 'mailto:princedev467@gmail.com',
+        value: 'princemovaliya467@gmail.com',
+        href: 'mailto:princemovaliya467@gmail.com',
     },
     {
         icon: <FaPhoneAlt className="text-xl text-primary" />,
@@ -58,7 +58,7 @@ const socialLinks = [
     {
         icon: <CgMail className="text-xl text-yellow-500" />,
         label: 'Email',
-        href: 'mailto:princedev467@gmail.com',
+        href: 'mailto:princemovaliya467@gmail.com',
         color: 'hover:border-yellow-400 hover:text-yellow-300',
     },
 ];
@@ -91,13 +91,19 @@ function Contact() {
         e.preventDefault();
         const v = validate();
         if (Object.keys(v).length) { setErrors(v); return; }
-        setLoading(true);
-        // Simulate send (replace with real API / EmailJS / etc.)
-        setTimeout(() => {
-            setLoading(false);
-            setSent(true);
-            setForm({ name: '', email: '', subject: '', message: '' });
-        }, 1500);
+        // Open the visitor's mail app with the message pre-filled,
+        // addressed to Prince. They press Send in their mail app.
+        const subject = form.subject.trim() || `Message from ${form.name.trim()}`;
+        const body = [
+            `Name: ${form.name.trim()}`,
+            `Email: ${form.email.trim()}`,
+            '',
+            form.message.trim(),
+        ].join('\n');
+        window.location.href =
+            `mailto:princemovaliya467@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setSent(true);
+        setForm({ name: '', email: '', subject: '', message: '' });
     };
 
     return (
@@ -197,8 +203,8 @@ function Contact() {
                             {sent ? (
                                 <div className="flex flex-col items-center justify-center py-16 text-center animate-scaleIn">
                                     <MdCheckCircle className="text-6xl text-primary mb-4" />
-                                    <h3 className="text-xl font-bold mb-2">Message Sent! 🎉</h3>
-                                    <p className="text-gray-400 text-sm mb-6">Thanks for reaching out. I'll get back to you soon.</p>
+                                    <h3 className="text-xl font-bold mb-2">Almost there! 📧</h3>
+                                    <p className="text-gray-400 text-sm mb-6">Your mail app should open with your message ready — just press Send there and I'll get back to you soon.</p>
                                     <button
                                         onClick={() => setSent(false)}
                                         className="px-6 py-2.5 bg-primary text-white rounded-full text-sm font-semibold
