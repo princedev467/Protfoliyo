@@ -120,9 +120,10 @@ function Header() {
                 `}
             > */}
             <div
+  aria-hidden={!menu}
   className={`fixed top-0 right-0 h-full w-72 max-w-[85vw] z-50 p-6 flex flex-col shadow-2xl
-    transform transition-transform duration-300 ease-in-out
-    ${menu ? 'translate-x-0' : 'translate-x-full'}
+    transform transition-[transform,visibility] duration-300 ease-in-out
+    ${menu ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'}
     bg-white dark:bg-[#0b1215] text-gray
     border-l border-gray-200 dark:border-gray-800
   `}

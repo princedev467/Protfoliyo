@@ -176,6 +176,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* No horizontal page scroll on mobile: the off-canvas drawer and
+   slide-in animations sit outside the viewport and must not make
+   the page swipeable sideways. `clip` (not `hidden`) so the
+   sticky header keeps working. */
+html, body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
 /* ─── ROTATION ───────────────────────────────────── */
 @keyframes round {
     from { transform: rotate(0deg); }
