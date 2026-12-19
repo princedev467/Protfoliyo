@@ -40,6 +40,7 @@ export default function Header() {
   }, [menu]);
 
   return (
+    <>
     <header className="header-glass sticky top-0 z-50">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link to="/" aria-label="Home" onClick={() => setMenu(false)}>
@@ -90,7 +91,12 @@ export default function Header() {
           </button>
         </div>
       </div>
+    </header>
 
+      {/* Backdrop and drawer must live OUTSIDE <header>: .header-glass uses
+          backdrop-filter, which makes the header the containing block for
+          fixed descendants — inside it, the drawer was sized to the header
+          height and its links overflowed transparently over the page. */}
       {menu && (
         <div className="menu-backdrop lg:hidden" onClick={() => setMenu(false)} aria-hidden="true" />
       )}
@@ -99,7 +105,7 @@ export default function Header() {
           so it can never appear on sideways scroll (mobile navbar fix). */}
       <div
         aria-hidden={!menu}
-        className={`drawer fixed right-0 top-0 z-50 flex h-full w-72 max-w-[85vw] flex-col p-6 shadow-2xl transition-[transform,visibility] duration-300 ease-in-out ${
+        className={`drawer fixed right-0 top-0 z-50 flex h-dvh w-72 max-w-[85vw] flex-col p-6 shadow-2xl transition-[transform,visibility] duration-300 ease-in-out lg:hidden ${
           menu ? 'visible translate-x-0' : 'invisible translate-x-full pointer-events-none'
         }`}
       >
@@ -139,6 +145,6 @@ export default function Header() {
           Let&apos;s Talk
         </Link>
       </div>
-    </header>
+    </>
   );
 }
