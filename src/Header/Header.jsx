@@ -1,184 +1,144 @@
-import React, { useContext, useState, useEffect } from 'react';
-import { FaRegMoon } from "react-icons/fa";
-import { RiMenu5Line } from "react-icons/ri";
-import { RxCross2 } from "react-icons/rx";
+import React, { useContext, useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { FaRegMoon } from 'react-icons/fa';
+import { LuSun } from 'react-icons/lu';
+import { RiMenu5Line } from 'react-icons/ri';
+import { RxCross2 } from 'react-icons/rx';
 import { ThemeContext } from '../context/theme.context';
-import { LuSun } from "react-icons/lu";
-import logo_white from '../assets/images/darkModeLogo.png';
-import logo_black from '../assets/images/lightModeLogo.png';
-import logo from '../assets/images/prince_logo.svg';
-import blackLogo from '../assets/images/default-monochrome-black.svg';
-import { NavLink } from 'react-router-dom';
+import { profile } from '../data/profile';
 
-function Header() {
-    const [menu, setMenu] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-    const bgTheme = useContext(ThemeContext);
+const MENU_ITEMS = [
+  { link: '/', label: 'Home' },
+  { link: '/about', label: 'About' },
+  { link: '/skills', label: 'Skills' },
+  { link: '/contact', label: 'Contact' },
+];
 
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 40);
-        window.addEventListener('scroll', onScroll);
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
-
-    // Prevent body scroll when mobile menu is open
-    useEffect(() => {
-        document.body.style.overflow = menu ? 'hidden' : '';
-        return () => { document.body.style.overflow = ''; };
-    }, [menu]);
-
-    const MenuItems = [
-        { link: '/', label: 'Home' },
-        { link: '/about', label: 'About' },
-        { link: '/skills', label: 'Skills' },
-        // { link: '/blog', label: 'Blog' },
-        { link: '/contact', label: 'Contact' },
-    ];
-
-    return (
-        <header
-            className={`sticky top-0 z-50 transition-all duration-300
-                ${scrolled
-                    ? 'header-glass'
-                    : 'bg-gray-50/80 dark:bg-[#0b1215]/80'
-                }`}
-        >
-            <div className="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-
-                {/* Logo + Desktop Nav */}
-                <div className="flex items-center space-x-10">
-                    <a href="/" aria-label="Home">
-                        <img
-                            src={bgTheme.theme === 'light' ? blackLogo : logo}
-                            alt="Prince logo"
-                            className="w-24 sm:w-28"
-                        />
-                    </a>
-                    <nav aria-label="Main navigation">
-                        <ul className="hidden lg:flex items-center space-x-6 font-semibold text-sm">
-                            {MenuItems.map((v) => (
-                                <li key={v.label}>
-                                    <NavLink
-                                        to={v.link}
-                                        className={({ isActive }) =>
-                                            `relative pb-1 transition-colors duration-200 hover:text-primary ${isActive ? 'text-primary' : 'text-gray'
-                                            } after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 ${isActive ? 'after:w-full' : 'after:w-0 hover:after:w-full'
-                                            }`
-                                        }
-                                    >
-                                        {v.label}
-                                    </NavLink>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                </div>
-
-                {/* Right: Theme Toggle + CTA + Hamburger */}
-                <div className="flex items-center space-x-3 sm:space-x-4">
-                    <button
-                        aria-label="Toggle theme"
-                        className="text-xl sm:text-2xl hover:text-primary  text-gray transition-colors duration-200"
-                        onClick={() => bgTheme.ToggleTheme(bgTheme.theme)}
-                    >
-                        {bgTheme.theme === 'light' ? <FaRegMoon /> : <LuSun />}
-                    </button>
-
-                    <a
-                        href="#contact"
-                        className="hidden lg:inline-block px-5 py-2 bg-primary text-white font-semibold rounded-full text-sm hover:bg-blue-600 transition-colors duration-200"
-                    >
-                        Let's Talk
-                    </a>
-
-                    <button
-                        aria-label={menu ? 'Close menu' : 'Open menu'}
-                        className="lg:hidden text-2xl hover:text-primary transition-colors  text-gray duration-200"
-                        onClick={() => setMenu(!menu)}
-                    >
-                        {menu ? <RxCross2 /> : <RiMenu5Line />}
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile Menu Backdrop */}
-            {menu && (
-                <div
-                    className="menu-backdrop lg:hidden"
-                    onClick={() => setMenu(false)}
-                    aria-hidden="true"
-                />
-            )}
-
-            {/* Mobile Drawer */}
-            {/* <div
-                className={`fixed top-0 right-0 h-full w-72 max-w-[85vw] z-50 p-6 flex flex-col shadow-2xl
-                    transition-transform duration-300 ease-in-out
-                    ${menu ? 'translate-x-0' : 'translate-x-full'}
-                    bg-white dark:bg-[#0b1215] text-gray
-                    border-l border-gray-200 dark:border-gray-800
-                `}
-            > */}
-            <div
-  aria-hidden={!menu}
-  className={`fixed top-0 right-0 h-full w-72 max-w-[85vw] z-50 p-6 flex flex-col shadow-2xl
-    transform transition-[transform,visibility] duration-300 ease-in-out
-    ${menu ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'}
-    bg-white dark:bg-[#0b1215] text-gray
-    border-l border-gray-200 dark:border-gray-800
-  `}
->
-                {/* Drawer header */}
-                <div className="flex justify-between items-center mb-8">
-                    <img
-                        src={bgTheme.theme === 'light' ? blackLogo : logo}
-                        alt="Prince logo"
-                        className="w-20"
-                    />
-                    <button
-                        aria-label="Close menu"
-                        className="text-2xl hover:text-primary transition-colors"
-                        onClick={() => setMenu(false)}
-                    >
-                        <RxCross2 />
-                    </button>
-                </div>
-
-                {/* Mobile Nav */}
-                <nav aria-label="Mobile navigation" className="flex-1">
-                    <ul className="space-y-2">
-                        {MenuItems.map((v, i) => (
-                            <li key={v.label}>
-                                <NavLink
-                                    to={v.link}
-                                    onClick={() => setMenu(false)}
-                                    className={({ isActive }) =>
-                                        `block px-4 py-3 rounded-xl font-semibold text-base transition-all duration-200
-                                        animate-fadeInUp delay-${(i + 1) * 100}
-                                        ${isActive
-                                            ? 'bg-primary/10 text-primary'
-                                            : 'hover:bg-gray-100 dark:hover:bg-white/5 hover:text-primary'
-                                        }`
-                                    }
-                                >
-                                    {v.label}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-
-                {/* CTA in drawer */}
-                <a
-                    href="#contact"
-                    onClick={() => setMenu(false)}
-                    className="mt-6 block text-center px-6 py-3 bg-primary text-white font-bold rounded-full text-sm hover:bg-blue-600 transition-colors duration-200"
-                >
-                    Let's Talk
-                </a>
-            </div>
-        </header>
-    );
+function Wordmark() {
+  return (
+    <span className="flex items-center gap-3">
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-cyan-600 text-sm font-bold tracking-wide text-white">
+        PM
+      </span>
+      <span className="leading-tight">
+        <span className="block text-base font-bold">{profile.name}</span>
+        <span className="block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-muted">
+          {profile.shortHeadline}
+        </span>
+      </span>
+    </span>
+  );
 }
 
-export default Header;
+export default function Header() {
+  const [menu, setMenu] = useState(false);
+  const theme = useContext(ThemeContext);
+
+  useEffect(() => {
+    document.body.style.overflow = menu ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menu]);
+
+  return (
+    <header className="header-glass sticky top-0 z-50">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <Link to="/" aria-label="Home" onClick={() => setMenu(false)}>
+          <Wordmark />
+        </Link>
+
+        <nav aria-label="Main navigation" className="hidden lg:block">
+          <ul className="flex items-center gap-8 text-sm font-semibold">
+            {MENU_ITEMS.map((item) => (
+              <li key={item.label}>
+                <NavLink
+                  to={item.link}
+                  className={({ isActive }) =>
+                    `relative pb-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-teal-500 after:transition-all after:duration-300 ${
+                      isActive
+                        ? 'text-accent after:w-full'
+                        : 'text-muted after:w-0 hover:text-accent hover:after:w-full'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            aria-label="Toggle theme"
+            className="rounded-full border border-[var(--border)] bg-[var(--surface)] p-2.5 text-base text-muted transition hover:text-accent"
+            onClick={() => theme.ToggleTheme(theme.theme)}
+          >
+            {theme.theme === 'light' ? <FaRegMoon /> : <LuSun />}
+          </button>
+          <Link to="/contact" className="btn btn-primary !px-5 !py-2.5 max-lg:!hidden">
+            Let&apos;s Talk
+          </Link>
+          <button
+            type="button"
+            aria-label={menu ? 'Close menu' : 'Open menu'}
+            aria-expanded={menu}
+            className="rounded-full border border-[var(--border)] bg-[var(--surface)] p-2.5 text-lg text-muted transition hover:text-accent lg:hidden"
+            onClick={() => setMenu((open) => !open)}
+          >
+            {menu ? <RxCross2 /> : <RiMenu5Line />}
+          </button>
+        </div>
+      </div>
+
+      {menu && (
+        <div className="menu-backdrop lg:hidden" onClick={() => setMenu(false)} aria-hidden="true" />
+      )}
+
+      {/* Mobile drawer — closed state stays invisible and non-interactive
+          so it can never appear on sideways scroll (mobile navbar fix). */}
+      <div
+        aria-hidden={!menu}
+        className={`drawer fixed right-0 top-0 z-50 flex h-full w-72 max-w-[85vw] flex-col p-6 shadow-2xl transition-[transform,visibility] duration-300 ease-in-out ${
+          menu ? 'visible translate-x-0' : 'invisible translate-x-full pointer-events-none'
+        }`}
+      >
+        <div className="mb-8 flex items-center justify-between">
+          <Wordmark />
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="text-2xl text-muted transition hover:text-accent"
+            onClick={() => setMenu(false)}
+          >
+            <RxCross2 />
+          </button>
+        </div>
+        <nav aria-label="Mobile navigation" className="flex-1">
+          <ul className="space-y-2">
+            {MENU_ITEMS.map((item) => (
+              <li key={item.label}>
+                <NavLink
+                  to={item.link}
+                  onClick={() => setMenu(false)}
+                  className={({ isActive }) =>
+                    `block rounded-xl px-4 py-3 text-base font-semibold transition ${
+                      isActive
+                        ? 'bg-[var(--accent-soft)] text-accent'
+                        : 'text-muted hover:bg-[var(--surface-2)] hover:text-accent'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Link to="/contact" onClick={() => setMenu(false)} className="btn btn-primary mt-6 w-full">
+          Let&apos;s Talk
+        </Link>
+      </div>
+    </header>
+  );
+}
