@@ -1,50 +1,51 @@
 import React from 'react';
-import { IoLogoGithub } from "react-icons/io5";
-import { FaLinkedin, FaTwitter } from "react-icons/fa";
-import { MdRssFeed } from "react-icons/md";
+import { Link } from 'react-router-dom';
+import { FaLinkedin } from 'react-icons/fa';
+import { IoLogoGithub } from 'react-icons/io5';
+import { profile } from '../data/profile';
 
-const socialLinks = [
-    { label: "GitHub",   href: "https://github.com/princedev467", icon: <IoLogoGithub className="w-4 h-4" /> },
-    { label: "LinkedIn", href: "https://linkedin.com/in/prince-movaliya-7246242b3",icon: <FaLinkedin   className="w-4 h-4" /> },
-     { label: "RSS",      href: "#",icon: <MdRssFeed    className="w-4 h-4" /> },
+const SOCIALS = [
+  { label: 'GitHub', href: profile.github, Icon: IoLogoGithub },
+  { label: 'LinkedIn', href: profile.linkedin, Icon: FaLinkedin },
 ];
 
-function Footer() {
-    const year = new Date().getFullYear();
-    return (
-        <footer className="border-t border-gray-200 dark:border-[#1e1e22] bg-gray-50 dark:bg-[#0b1215] transition">
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+export default function Footer() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 py-8 sm:px-6 md:flex-row lg:px-8">
+        <div className="text-center md:text-left">
+          <p className="text-sm font-bold">{profile.name}</p>
+          <p className="mt-1 text-xs text-muted">
+            {profile.shortHeadline} · {profile.location}
+          </p>
+        </div>
 
-                {/* Copyright */}
-                <p className="text-xs sm:text-sm text-gray-400 text-center sm:text-left">
-                    © {year}{" "}
-                    <span className="font-semibold text-primary">PRINCE</span>
-                    . All rights reserved.
-                </p>
+        <nav aria-label="Footer" className="flex items-center gap-6 text-sm font-medium text-muted">
+          <Link to="/about" className="transition hover:text-accent">About</Link>
+          <Link to="/skills" className="transition hover:text-accent">Skills</Link>
+          <Link to="/contact" className="transition hover:text-accent">Contact</Link>
+        </nav>
 
-                {/* Social Links */}
-                <div className="flex items-center gap-4">
-                    {socialLinks.map(({ label, href, icon }) => (
-                        <a
-                            key={label}
-                            href={href}
-                            aria-label={label}
-                            target={href.startsWith('http') ? '_blank' : undefined}
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-xs text-gray-400
-                                       hover:text-primary transition-colors duration-200
-                                       group"
-                        >
-                            <span className="group-hover:scale-110 transition-transform duration-200">
-                                {icon}
-                            </span>
-                            <span className="hidden sm:inline">{label}</span>
-                        </a>
-                    ))}
-                </div>
-            </div>
-        </footer>
-    );
+        <div className="flex items-center gap-3">
+          {SOCIALS.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-xs font-semibold text-muted transition hover:-translate-y-0.5 hover:border-teal-500 hover:text-accent"
+            >
+              <Icon className="h-4 w-4" />
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="border-t border-[var(--border)] py-4 text-center text-xs text-muted">
+        © {year} {profile.name}. All rights reserved.
+      </div>
+    </footer>
+  );
 }
-
-export default Footer;
