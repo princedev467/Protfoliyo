@@ -6,7 +6,7 @@ export const profile = {
     'Full Stack Developer | MERN Stack Developer | React, Node.js, Express, MongoDB | BCA Graduate',
   shortHeadline: 'Full Stack Developer (MERN)',
   location: 'Surat, Gujarat, India',
-  email: 'princemovaliya467@gmail.com',
+  email: 'princemovaliya56@gmail.com',
   phoneDisplay: '+91 82381 97995',
   phoneHref: 'tel:+918238197995',
   photo: 'https://avatars.githubusercontent.com/u/232022565?s=800',
